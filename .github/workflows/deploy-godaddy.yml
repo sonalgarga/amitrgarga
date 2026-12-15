@@ -1,0 +1,41 @@
+# Uploads the site to GoDaddy hosting over FTP after every push to main.
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    e.g. ftp.amitrgarga.in  (or the host shown in GoDaddy's FTP settings)
+#   FTP_USERNAME  the GoDaddy/cPanel FTP username
+#   FTP_PASSWORD  the FTP password
+#
+# Optional repository variable (same page, "Variables" tab):
+#   FTP_SERVER_DIR  folder on the server to upload into. Defaults to public_html/.
+#                   Use ./ if your FTP account already opens inside public_html.
+
+name: Deploy to GoDaddy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-godaddy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Upload over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CNAME
