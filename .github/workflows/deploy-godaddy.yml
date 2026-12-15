@@ -1,4 +1,4 @@
-# Uploads the site to GoDaddy hosting over FTP after every push to main.
+﻿# Uploads the site to GoDaddy hosting over FTP after every push to main.
 #
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   FTP_SERVER    e.g. ftp.amitrgarga.in  (or the host shown in GoDaddy's FTP settings)
@@ -6,8 +6,8 @@
 #   FTP_PASSWORD  the FTP password
 #
 # Optional repository variable (same page, "Variables" tab):
-#   FTP_SERVER_DIR  folder on the server to upload into. Defaults to public_html/.
-#                   Use ./ if your FTP account already opens inside public_html.
+#   FTP_SERVER_DIR  folder on the server to upload into. Defaults to ./ (the FTP
+#                   account's home, which is the site's web root here).
 
 name: Deploy to GoDaddy
 
@@ -33,7 +33,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
