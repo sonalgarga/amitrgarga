@@ -30,9 +30,9 @@ jobs:
       - name: Upload over FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: sg2plzcpnl505480.prod.sin2.secureserver.net
-          username: Amit@amitrgarga.in
-          password: B#y$Q3oWr#a(qX&q
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
           exclude: |
             **/.git*
