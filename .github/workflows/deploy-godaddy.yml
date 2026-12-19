@@ -1,4 +1,5 @@
-﻿# Uploads the site to GoDaddy hosting over FTP after every push to main.
+﻿# Builds the static site, then uploads it to GoDaddy hosting over FTP
+# after every push to main.
 #
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   FTP_SERVER    e.g. ftp.amitrgarga.in  (or the host shown in GoDaddy's FTP settings)
@@ -27,15 +28,25 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v4
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
       - name: Upload over FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
-            .github/**
-            CNAME
