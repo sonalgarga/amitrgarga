@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AI Expert — RPA and Technology",
   description:
     "Amit Garga as an AI expert, with RPA and technology inside that practice: Voice AI, automation with Python, and tools built for sales and operations.",
-};
+  path: "/ai",
+});
 
 const nested = [
   {
@@ -22,7 +25,7 @@ const nested = [
     id: "rpa",
     label: "Inside the practice",
     title: "RPA",
-    body: "I used AI with Python to automate repetitive work. At Sviva, photo editing that took two days now takes two hours. Cutting snippets from a podcast was a huge task and now takes an hour. Work that would have needed several people is now done by one. That kept prices competitive when AI hit product photography.",
+    body: "I used AI with Python to automate repetitive work. Photo editing that took two days now takes two hours. Cutting snippets from a podcast was a huge task and now takes an hour. Work that would have needed several people is now done by one. That kept prices competitive when AI hit product photography.",
   },
   {
     id: "technology",
@@ -52,8 +55,8 @@ const work = [
     ],
   },
   {
-    place: "Sviva",
-    role: "Digital marketing and creative production · 2023–now",
+    place: "Digital marketing and creative production",
+    role: "2023–now",
     points: [
       "AI with Python for editing and repetitive production work",
       "Podcast tool that edits in an hour what used to take several hours",
@@ -74,6 +77,12 @@ const work = [
 export default function AiPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "AI, RPA and Technology", path: "/ai" },
+        ])}
+      />
       <PageIntro
         eyebrow="First practice"
         title="AI Expert, with RPA and technology inside it"
@@ -165,7 +174,7 @@ export default function AiPage() {
             Practical software designed around how your team works: execution
             tracking, request approvals, issue tracking and field photo records,
             plus customised ERP tools and e-commerce websites. When a plan needs
-            hands on campaigns and content, Sviva carries out the work.
+            hands on campaigns and content, I carry that work out.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-paper/80">
             AI sits on top of process. If the sales follow-up, the approvals or

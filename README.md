@@ -11,7 +11,7 @@ Personal site for Amit Garga, positioned around two practices:
 - `/ai` — AI, RPA and technology
 - `/experience` — 33 years across the operating disciplines
 - `/career` — roles from 1993 to now
-- `/contact` — WhatsApp note, phone and LinkedIn
+- `/contact` — WhatsApp note, phone, LinkedIn, and personal Instagram and Facebook
 
 ## Run locally
 

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Career",
   description:
     "Amit Garga is an AI expert, with thirty-three years from field sales to operations, across telecom, leisure, real estate and digital marketing.",
-};
+  path: "/career",
+});
 
 const roles = [
   {
@@ -17,7 +20,7 @@ const roles = [
   {
     years: "2023 – now",
     title: "Digital marketing and creative production",
-    org: "Sviva, Mumbai",
+    org: "Mumbai",
   },
   {
     years: "2022 – 2023",
@@ -89,6 +92,12 @@ const credentials = [
 export default function CareerPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Career", path: "/career" },
+        ])}
+      />
       <PageIntro
         eyebrow="Career"
         title="An AI expert, with thirty‑three years from field sales to operations"
@@ -114,8 +123,8 @@ export default function CareerPage() {
           <p>
             Most of these roles carried a target, a P&amp;L and a large team. I
             am now Head of Operations at Bharati Defence And Infrastructure
-            Limited. Since 2023 I have also worked with Sviva, a digital
-            marketing and creative studio that carries out the plans I set.
+            Limited. Since 2023 I have also done digital marketing and creative
+            production in Mumbai.
           </p>
           <p>
             In 2007 I designed a website of my own, taught myself SEO and used it

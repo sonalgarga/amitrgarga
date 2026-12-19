@@ -1,7 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import {
+  defaultDescription,
+  defaultTitle,
+  keywords,
+  ogImage,
+  personJsonLd,
+} from "@/lib/seo";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -21,21 +30,76 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: "Amit Garga — AI Expert and 33 Years in Sales, Marketing and Operations",
-    template: "%s · Amit Garga",
+    default: defaultTitle,
+    template: `%s · ${site.name}`,
   },
-  description:
-    "Amit Garga is an AI expert with RPA and technology, and brings 33 years in sales and marketing, digital marketing, process re-engineering and operations.",
+  description: defaultDescription,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  keywords,
+  category: "personal",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    telephone: true,
+    email: false,
+    address: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "profile",
+    locale: site.locale,
+    url: `${site.url}/`,
+    siteName: site.name,
+    title: defaultTitle,
+    description: defaultDescription,
+    firstName: "Amit",
+    lastName: "Garga",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [ogImage],
+  },
+  other: {
+    "geo.region": "IN-MH",
+    "geo.placename": "Mumbai",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1a2744",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${sourceSans.variable} ${fraunces.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <JsonLd data={personJsonLd()} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"

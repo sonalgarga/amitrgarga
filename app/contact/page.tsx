@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
-import { site } from "@/lib/site";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { site, socialProfiles } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Contact Amit Garga about AI, RPA and technology, or about sales, marketing, process and operations.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <PageIntro
         eyebrow="Contact"
         title="Tell me what is stuck"
@@ -41,16 +50,24 @@ export default function ContactPage() {
               >
                 WhatsApp
               </a>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                LinkedIn
-              </a>
+              {socialProfiles.map((profile) => (
+                <a
+                  key={profile.href}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4"
+                >
+                  {profile.label}
+                  {profile.note === "Personal" ? " · personal" : ""}
+                </a>
+              ))}
             </div>
           </div>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            LinkedIn is the professional profile. Instagram and Facebook are
+            personal.
+          </p>
           <div className="rounded-xl bg-navy p-6 text-paper">
             <h2 className="font-heading text-2xl">A useful first note</h2>
             <ul className="mt-4 space-y-2 text-sm text-paper/80">

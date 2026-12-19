@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { defaultDescription, pageMetadata } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = pageMetadata({
+  description: defaultDescription,
+  path: "/",
+});
 
 const proofs = [
   {

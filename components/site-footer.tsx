@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
+import { nav, site, socialProfiles } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -42,26 +42,23 @@ export function SiteFooter() {
                 {site.phoneDisplay}
               </a>
             </li>
-            <li>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center hover:text-white"
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.sviva}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center hover:text-white"
-              >
-                Sviva
-              </a>
-            </li>
+            {socialProfiles.map((profile) => (
+              <li key={profile.href}>
+                <a
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  className="inline-flex min-h-11 items-center hover:text-white"
+                >
+                  {profile.label}
+                  {profile.note === "Personal" ? (
+                    <span className="ml-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper/80">
+                      Personal
+                    </span>
+                  ) : null}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/page-intro";
 import { buttonVariants } from "@/components/ui/button";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "33 Years — Sales, Marketing, Process and Operations",
   description:
     "Thirty-three years of Amit Garga's work in sales and marketing, digital marketing, process re-engineering and operations.",
-};
+  path: "/experience",
+});
 
 const disciplines = [
   {
@@ -24,10 +27,10 @@ const disciplines = [
   {
     id: "digital",
     title: "Digital marketing",
-    body: "Getting the right customers at a sensible cost, and knowing which content, channel and audience earns them. At Lodha I managed ₹1.5 Cr a month across Google, Instagram, Facebook and LinkedIn. I taught myself SEO in 2007. At Sviva I use organic, SEO-led content, and the same methods on smaller brands.",
+    body: "Getting the right customers at a sensible cost, and knowing which content, channel and audience earns them. At Lodha I managed ₹1.5 Cr a month across Google, Instagram, Facebook and LinkedIn. I taught myself SEO in 2007. Since 2023 I use organic, SEO-led content, and the same methods on smaller brands.",
     evidence: [
       "Lodha: acquisition cost down 20% in a year, from ₹1.3 lakh to about ₹1.04 lakh per land parcel of ₹0.25 Cr and above",
-      "2023, at Sviva: a ₹10,000 spend on an early ad generated ₹2,00,000 in revenue",
+      "2023: a ₹10,000 spend on an early ad generated ₹2,00,000 in revenue",
       "2026, as an entrepreneur: acquisition cost brought down to ₹20,000 per ₹1 Cr of property",
     ],
   },
@@ -86,6 +89,12 @@ const cases = [
 export default function ExperiencePage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "33 Years", path: "/experience" },
+        ])}
+      />
       <PageIntro
         eyebrow="Second practice"
         title="33 years in sales, marketing, process and operations"
